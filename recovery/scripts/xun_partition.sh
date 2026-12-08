@@ -7,6 +7,7 @@
 #   sh xun_partition.sh --plan <win_gb>
 #   sh xun_partition.sh --apply <win_gb> --confirm YES
 #   sh xun_partition.sh --format-post
+#   sh xun_partition.sh --format-esp
 #   sh xun_partition.sh --restore-stock --confirm YES
 #   sh xun_partition.sh --format-stock-data
 #   sh xun_partition.sh --guids
@@ -27,6 +28,7 @@ while [ $# -gt 0 ]; do
     --plan)              MODE="plan";              WIN_GB="${2:-}"; shift 2 ;;
     --apply)             MODE="apply";             WIN_GB="${2:-}"; shift 2 ;;
     --format-post)       MODE="format_post";       shift 1 ;;
+    --format-esp)        MODE="format_esp";        shift 1 ;;
     --restore-stock)     MODE="restore_stock";     shift 1 ;;
     --format-stock-data) MODE="format_stock_data"; shift 1 ;;
     --guids)             MODE="guids";             shift 1 ;;
@@ -82,6 +84,20 @@ if [ "$MODE" = "format_post" ]; then
   WIN_NUM="$(printf '%s\n' "$GPT_TXT" | awk '$1 ~ /^[0-9]+$/ && $NF=="win"{print $1; exit}')"
   format_partitions_clean "$UD_NUM" "$ESP_NUM" "$WIN_NUM"
   echo "POST_FORMAT_OK=1"
+  exit 0
+fi
+
+if [ "$MODE" = "format_esp" ]; then
+  command -v mkfs.fat >/dev/null 2>&1 || { echo "mkfs.fat not found" >&2; exit 1; }
+  ESP_NUM="$(printf '%s\n' "$GPT_TXT" | awk '$1 ~ /^[0-9]+$/ && $NF=="esp"{print $1; exit}')"
+  [ -n "$ESP_NUM" ] && [ -b "${BLK}p${ESP_NUM}" ] || { echo "esp partition missing" >&2; exit 1; }
+  for m in $(awk -v d="${BLK}p${ESP_NUM}" '$1==d{print $2}' /proc/mounts 2>/dev/null); do
+    umount -f "$m" 2>/dev/null || umount -l "$m" 2>/dev/null || true
+  done
+  sgdisk --typecode="${ESP_NUM}:EF00" "$BLK" >/dev/null
+  mkfs.fat -F 32 -n ESP "${BLK}p${ESP_NUM}"
+  sync
+  echo "ESP_FORMAT_OK=1"
   exit 0
 fi
 

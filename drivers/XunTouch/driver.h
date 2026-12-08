@@ -85,6 +85,7 @@ typedef struct _DEVICE_CONTEXT {
     TLMM_PIN     PinSpi[4], PinIrq, PinReset;
     BOOLEAN      HwReady;
     BOOLEAN      Flip180;
+    BOOLEAN      IsBoePanel;
 
     HANDLE       ThreadHandle;
     PKTHREAD     Thread;

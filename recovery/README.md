@@ -1,12 +1,12 @@
-# PBRP v3 Custom Recovery, VBMeta & Dual-Boot Partition Scripts (`xun`)
+# PBRP v4 PERFECT Custom Recovery, VBMeta & Dual-Boot Partition Scripts (`xun`)
 
-This directory documents the **PitchBlack Recovery Project (PBRP 4.0 ARS v3)** recovery build and contains the verified device-side scripts used for **Xiaomi Redmi Pad SE (`xun`)** Windows 11 Dual-Boot setup.
+This directory documents the **PitchBlack Recovery Project (PBRP 4.0 ARS v4 PERFECT)** recovery build and contains the verified device-side scripts used for **Xiaomi Redmi Pad SE (`xun`)** Windows 11 Dual-Boot setup.
 
-## Why PBRP v3 (`pbrp-4.0-xun-ars-v3-los24base.img`) Is Required
+## Why PBRP v4 (`pbrp-4.0-xun-ars-v4-PERFECT.img`) Is Required
 
 Standard stock MIUI/HyperOS recovery or generic TWRP/LineageOS recovery cannot complete an automated Windows 11 Dual-Boot deploy because they miss one or more required pieces:
 1. **A/B Slot Switching (`boot-hal-1-2` + `hwservicemanager`):**
-   - `pbrp-4.0-xun-ars-v3-los24base.img` is built on a LineageOS 24 (`xun`) base with fixed VINTF manifests (`system/etc/vintf/manifest.xml` + `vendor/etc/vintf/manifest.xml`), `android.hardware.boot@1.0-impl-1.2-qti.so`, and running `hwservicemanager` + `boot-hal-1-2` so `Set Boot Slot A/B` succeeds with `status=0`.
+   - `pbrp-4.0-xun-ars-v4-PERFECT.img` is built on a LineageOS 24 (`xun`) base with fixed VINTF manifests (`system/etc/vintf/manifest.xml` + `vendor/etc/vintf/manifest.xml`), `android.hardware.boot@1.0-impl-1.2-qti.so`, and running `hwservicemanager` + `boot-hal-1-2` so `Set Boot Slot A/B` succeeds with `status=0`.
 2. **USB Mass Storage (UMS) Gadget (`mass_storage.0`):**
    - Exposes GPT partitions (`win`, `esp`) directly as USB block devices to the Windows PC (`pbrp_ums_enable.sh`) for fast `DISM /Apply-Image` and offline driver/BCD deployment.
 3. **Bundled Recovery Utilities:**

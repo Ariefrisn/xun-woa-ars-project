@@ -31,7 +31,7 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 
 ### 1. Prebuilt Firmware, Recovery & Driver Builds (on GitHub)
 - **UEFI + Recovery + Boot Picker Binaries:** Available on **[GitHub Releases](https://github.com/Ariefrisn/xun-drivers/releases)**:
-  - `pbrp-4.0-xun-ars-v3-los24base.img` — PBRP 4.0 ARS v3 Recovery (working `boot-hal-1-2` slot switching, `hwservicemanager`, ConfigFS UMS `mass_storage.0`, `sgdisk`/`mkfs.fat`/`parted`/`awk`, 3-panel touch)
+  - `pbrp-4.0-xun-ars-v4-PERFECT.img` — PBRP 4.0 ARS v4 PERFECT Recovery (working `boot-hal-1-2` slot switching, `hwservicemanager`, ConfigFS UMS `mass_storage.0`, `sgdisk`/`mkfs.fat`/`parted`/`awk`, 3-panel touch)
   - `Mu-xun-v4.img` — Recompiled `Mu-Silicium` UEFI (`boot_a` Header v4)
   - `vbmeta_disabled.img` — AVB-disabled `vbmeta` (`flags=0x03`, required so ABL boots modified `boot_a`/`recovery`)
   - `XunDualBoot-BOOTAA64.efi` — Prebuilt Silver Frost 2x2 boot manager

@@ -247,15 +247,38 @@ static PUCHAR ReadWholeFile(PCWSTR Path, PULONG SizeOut) {
   return buf;
 }
 
+static BOOLEAN BufferContainsAsciiInsensitive(const UCHAR *Buf, ULONG Len, PCSTR Needle) {
+  ULONG nLen = 0, i, j;
+  while (Needle[nLen] != '\0') nLen++;
+  if (nLen == 0 || Len < nLen) return FALSE;
+  for (i = 0; i <= Len - nLen; i++) {
+    BOOLEAN match = TRUE;
+    for (j = 0; j < nLen; j++) {
+      UCHAR c1 = Buf[i + j];
+      UCHAR c2 = (UCHAR)Needle[j];
+      if (c1 >= 'A' && c1 <= 'Z') c1 = (UCHAR)(c1 + 32);
+      if (c2 >= 'A' && c2 <= 'Z') c2 = (UCHAR)(c2 + 32);
+      if (c1 != c2) { match = FALSE; break; }
+    }
+    if (match) return TRUE;
+  }
+  return FALSE;
+}
+
 static BOOLEAN FtsFwValid(UCHAR Id) {
   return (Id == 0x82 || Id == 0x80 || Id == 0x54 || Id == 0x58);
 }
 
 static NTSTATUS FtsTryUploadPramPath(PDEVICE_CONTEXT Ctx, PCWSTR ForcePath) {
-  static const PCWSTR paths[] = {
+  static const PCWSTR pathsDefault[] = {
       L"\\??\\C:\\xun\\fw\\focaltech_ts_fw.bin",
       L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_huaxing_ft8203.bin",
       L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_boe_ft8203.bin"};
+  static const PCWSTR pathsBoe[] = {
+      L"\\??\\C:\\xun\\fw\\focaltech_ts_fw.bin",
+      L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_boe_ft8203.bin"};
+  const PCWSTR *paths = Ctx->IsBoePanel ? pathsBoe : pathsDefault;
+  ULONG pathCount = Ctx->IsBoePanel ? ARRAYSIZE(pathsBoe) : ARRAYSIZE(pathsDefault);
   PUCHAR fw = NULL;
   ULONG fwLen = 0, i, off = 0;
   UCHAR pkt[1 + 256], cmd, romId[2] = {0};
@@ -267,7 +290,7 @@ static NTSTATUS FtsTryUploadPramPath(PDEVICE_CONTEXT Ctx, PCWSTR ForcePath) {
       LogPrint("pram: loaded %ws (%u bytes)\n", ForcePath, fwLen);
     }
   } else {
-    for (i = 0; i < ARRAYSIZE(paths) && fw == NULL; i++) {
+    for (i = 0; i < pathCount && fw == NULL; i++) {
       fw = ReadWholeFile(paths[i], &fwLen);
       if (fw != NULL) {
         LogPrint("pram: loaded %ws (%u bytes)\n", paths[i], fwLen);
@@ -434,6 +457,24 @@ NTSTATUS TouchHwInit(PDEVICE_CONTEXT Ctx) {
     return status;
   }
 
+  /* Detect panel type from C:\xun\panel.txt (fallback: exclusive BOE firmware presence) */
+  Ctx->IsBoePanel = FALSE;
+  {
+    ULONG pSz = 0;
+    PUCHAR pBuf = ReadWholeFile(L"\\??\\C:\\xun\\panel.txt", &pSz);
+    if (pBuf != NULL) {
+      if (BufferContainsAsciiInsensitive(pBuf, pSz, "boe") ||
+          BufferContainsAsciiInsensitive(pBuf, pSz, "35_03_0b")) {
+        Ctx->IsBoePanel = TRUE;
+      }
+      ExFreePoolWithTag(pBuf, XUN_POOL_TAG);
+    } else if (FileExists(L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_boe_ft8203.bin") &&
+               !FileExists(L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_huaxing_ft8203.bin")) {
+      Ctx->IsBoePanel = TRUE;
+    }
+    LogPrint("panel profile: %s\n", Ctx->IsBoePanel ? "BOE (35_03_0b)" : "Huaxing/Default");
+  }
+
   status = FtsReadReg(&Ctx->Bus, FTS_REG_CHIP_ID, &id1);
   LogPrint("probe: chip_id=%02x status=%08x\n", id1, status);
   if (!NT_SUCCESS(status) || !FtsFwValid(id1)) {
@@ -447,7 +488,7 @@ NTSTATUS TouchHwInit(PDEVICE_CONTEXT Ctx) {
       if (NT_SUCCESS(FtsTryUploadPram(Ctx))) {
         status = FtsReadReg(&Ctx->Bus, FTS_REG_CHIP_ID, &id1);
         LogPrint("probe (after PRAM): chip_id=%02x status=%08x\n", id1, status);
-        if (!NT_SUCCESS(status) || !FtsFwValid(id1)) {
+        if ((!NT_SUCCESS(status) || !FtsFwValid(id1)) && !Ctx->IsBoePanel) {
           if (NT_SUCCESS(FtsTryUploadPramPath(
                   Ctx, L"\\??\\C:\\xun\\fw\\focaltech_ts_fw_boe_ft8203.bin"))) {
             status = FtsReadReg(&Ctx->Bus, FTS_REG_CHIP_ID, &id1);
