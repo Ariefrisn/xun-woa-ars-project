@@ -21,11 +21,11 @@ Redmi Pad SE enforces Android Verified Boot (AVB) in ABL. Flashing `Mu-xun-v4.im
 ```bash
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_disabled.img
 fastboot --disable-verity --disable-verification flash vbmeta_b vbmeta_disabled.img
-fastboot flash recovery_a pbrp-4.0-xun-ars-v3-los24base.img
-fastboot flash recovery_b pbrp-4.0-xun-ars-v3-los24base.img
+fastboot flash recovery_a pbrp-4.0-xun-ars-v4-PERFECT.img
+fastboot flash recovery_b pbrp-4.0-xun-ars-v4-PERFECT.img
 ```
 
-> Download prebuilt `pbrp-4.0-xun-ars-v3-los24base.img`, `Mu-xun-v4.img`, `vbmeta_disabled.img`, and `BOOTAA64.EFI` from **[GitHub Releases](https://github.com/Ariefrisn/xun-drivers/releases)**.
+> Download prebuilt `pbrp-4.0-xun-ars-v4-PERFECT.img`, `Mu-xun-v4.img`, `vbmeta_disabled.img`, and `BOOTAA64.EFI` from **[GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases)**.
 
 ## Included Device & Unattend Scripts (`recovery/scripts/`)
 

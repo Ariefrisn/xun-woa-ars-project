@@ -36,4 +36,4 @@ Output: `efi\XunDualBoot\XunDualBoot.efi` -> deploy to ESP as `\EFI\BOOT\BOOTAA6
    python efi/scripts/pack_v4_uefi.py Mu-xun.img Mu-xun-v4.img
    ```
 
-> Prebuilt binaries (`Mu-xun-v4.img`, `XunDualBoot.efi`, `pbrp-4.0-xun-ars-v3-los24base.img`, `vbmeta_disabled.img`) are also published under **[GitHub Releases](https://github.com/Ariefrisn/xun-drivers/releases)**.
+> Prebuilt binaries (`Mu-xun-v4.img`, `XunDualBoot.efi`, `pbrp-4.0-xun-ars-v4-PERFECT.img`, `vbmeta_disabled.img`) are also published under **[GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases)**.

@@ -46,15 +46,15 @@ See [`efi/README.md`](../efi/README.md) for the exact Mu-Silicium overlay steps 
 
 ## Part B: Manual Windows 11 ARM64 Dual-Boot Installation
 
-> If you prefer ready-to-flash recovery/UEFI binaries, grab `pbrp-4.0-xun-ars-v3-los24base.img`, `Mu-xun-v4.img`, `vbmeta_disabled.img`, and `BOOTAA64.EFI` from **[GitHub Releases](https://github.com/Ariefrisn/xun-drivers/releases)**.
+> If you prefer ready-to-flash recovery/UEFI binaries, grab `pbrp-4.0-xun-ars-v4-PERFECT.img`, `Mu-xun-v4.img`, `vbmeta_disabled.img`, and `BOOTAA64.EFI` from **[GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases)**.
 
-### Step 1: Flash `vbmeta_disabled` & `PBRP v3`
+### Step 1: Flash `vbmeta_disabled` & `PBRP v4 PERFECT`
 Boot tablet into Fastboot (`Vol- + Power`):
 ```powershell
 fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta_disabled.img
 fastboot --disable-verity --disable-verification flash vbmeta_b vbmeta_disabled.img
-fastboot flash recovery_a pbrp-4.0-xun-ars-v3-los24base.img
-fastboot flash recovery_b pbrp-4.0-xun-ars-v3-los24base.img
+fastboot flash recovery_a pbrp-4.0-xun-ars-v4-PERFECT.img
+fastboot flash recovery_b pbrp-4.0-xun-ars-v4-PERFECT.img
 fastboot reboot recovery
 ```
 

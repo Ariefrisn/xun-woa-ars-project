@@ -5,10 +5,10 @@
 **Windows 11 on ARM64 + Android Dual-Boot Firmware, Recovery, Boot Picker & Drivers**  
 Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 GB` RAM, `64 / 128 / 256 GB` Storage)
 
-[![Build Drivers](https://github.com/Ariefrisn/xun-drivers/actions/workflows/build.yml/badge.svg)](https://github.com/Ariefrisn/xun-drivers/actions/workflows/build.yml)
-[![Build Mesa UMD](https://github.com/Ariefrisn/xun-drivers/actions/workflows/mesa.yml/badge.svg)](https://github.com/Ariefrisn/xun-drivers/actions/workflows/mesa.yml)
+[![Build Drivers](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/build.yml/badge.svg)](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/build.yml)
+[![Build Mesa UMD](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/mesa.yml/badge.svg)](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/mesa.yml)
 
-[Downloads & Releases](https://github.com/Ariefrisn/xun-drivers/releases) • [Compatibility Status](#hardware--driver-compatibility) • [Build & Install Guide](docs/BUILD_AND_INSTALL.md) • [Changelog & Known Issues](CHANGELOG.md) • [Credits](#credits--acknowledgments)
+[Downloads & Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases) • [Compatibility Status](#hardware--driver-compatibility) • [Build & Install Guide](docs/BUILD_AND_INSTALL.md) • [Changelog & Known Issues](CHANGELOG.md) • [Credits](#credits--acknowledgments)
 
 </div>
 
@@ -30,12 +30,12 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 ## Downloads
 
 ### 1. Prebuilt Firmware, Recovery & Driver Builds (on GitHub)
-- **UEFI + Recovery + Boot Picker Binaries:** Available on **[GitHub Releases](https://github.com/Ariefrisn/xun-drivers/releases)**:
+- **UEFI + Recovery + Boot Picker Binaries:** Available on **[GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases)**:
   - `pbrp-4.0-xun-ars-v4-PERFECT.img` — PBRP 4.0 ARS v4 PERFECT Recovery (working `boot-hal-1-2` slot switching, `hwservicemanager`, ConfigFS UMS `mass_storage.0`, `sgdisk`/`mkfs.fat`/`parted`/`awk`, 3-panel touch)
   - `Mu-xun-v4.img` — Recompiled `Mu-Silicium` UEFI (`boot_a` Header v4)
   - `vbmeta_disabled.img` — AVB-disabled `vbmeta` (`flags=0x03`, required so ABL boots modified `boot_a`/`recovery`)
   - `XunDualBoot-BOOTAA64.efi` — Prebuilt Silver Frost 2x2 boot manager
-- **Signed Driver Bundle & Mesa UMD:** Run or download from **[GitHub Actions](https://github.com/Ariefrisn/xun-drivers/actions)** (`XunBundle-arm64` + `xungpu-umd-arm64`).
+- **Signed Driver Bundle & Mesa UMD:** Run or download from **[GitHub Actions](https://github.com/Ariefrisn/xun-woa-ars-project/actions)** (`XunBundle-arm64` + `xungpu-umd-arm64`).
 
 ### 2. All-in-One Windows 11 Dual-Boot GUI Studio (`ARS-PROJECT-WOA-XUN-V1.zip`)
 > **External Download Link:** *(Coming soon — link will be added here due to the ~7.2 GiB bundled `install.esd` Windows 11 ARM64 image size.)*
