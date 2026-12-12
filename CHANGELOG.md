@@ -49,8 +49,8 @@ To be completely transparent for users and developers:
 1. **Tianma Display Panel (`m84_36_02_0a` / Novatek `NVT-ts-spi`) — Touch Not Implemented:**
    - Display output & Adreno 610 GPU work across all 3 panel variants (Huaxing, BOE, Tianma), **but `XunTouch` (`drivers/XunTouch/touch.c`) only supports FocalTech `FT8203` (Huaxing & BOE)**.
    - Tablets with the **Tianma Novatek SPI touchscreen (`novatek_ts_fw_tianma.bin`)** currently have **no Windows touch input** (use a USB/Bluetooth mouse) because no physical Tianma test unit has been available to capture SPI registers/firmware upload behavior.
-2. **USB Host / OTG (`XunUsb` & `SC2150` Type-C PD) — Experimental:**
-   - `XunUsb` (`v0.1` LowerFilter on `PNP0D10`) brings up DWC3 host mode, but USB OTG reliability varies across units/hubs/cables (`SC2150` TCPC probe can return `c000000e`, causing `tcpc: not found -> cc detect OFF` in `XunBattery` logs). A powered USB OTG hub or reboot with device connected may be required.
+2. **USB Host / OTG (`XunUsb`):**
+   - Verified working on hardware via Type-C OTG (`DWC3` Host + Femto HS PHY + `ACPI\PNP0D10` LowerFilter). On high-draw USB peripherals, a powered OTG hub is recommended.
 3. **Sleep / Modern Standby (`S0ix`):**
    - Full Qualcomm low-power `S0ix` suspend is not implemented. Short-pressing Power locks Windows (`Win+L`) and powers off the panel/backlight (`XunPanelOff`) cleanly, while deeper suspend states remain unimplemented.
 4. **Cameras & Hardware Video Codec (`Venus`):**

@@ -100,7 +100,7 @@ Honest live status verified on **Xiaomi Redmi Pad SE (`xun`)**:
 | **Bluetooth (`WCN3990`)** | `XunBluetooth` (`v0.34`) | **Working** | UART H4/IBS (`921600` baud fallback), Windows Settings pairing & TWS audio |
 | **Audio & Speakers** | `XunAudio` + `XunSpeaker` (`v0.38`) | **Working (WIP tuning)** | ADSP PAS boot, `WCD937x` + `FS1815`/`sia81xx` runtime amp detection; unit-to-unit amp variance still monitored |
 | **CPU & RPM** | `XunCpu` + `XunRpm` | **Working** | SoC clocks and RPM GLINK requests |
-| **USB Host / OTG** | `XunUsb` (`v0.1` LowerFilter) | **Experimental** | DWC3 Host + Femto PHY bring-up; Type-C TCPC/PD & unpowered hubs may need reboot or powered OTG hub |
+| **USB Host / OTG** | `XunUsb` (`v0.1` LowerFilter) | **Working** | DWC3 Host + Femto PHY bring-up verified on hardware (USB mouse/keyboard/storage/hubs via Type-C OTG) |
 | **MicroSD Slot (`SDC2`)** | Inbox SD via `DSDT.dsl` (`QCOM2466`) | **Untested / Limited** | Resource node defined in ACPI; card stability depends on inbox SD driver & unit |
 | **Sleep (`S0ix`), Cameras & HW Video Codec** | — | **Not Working / Unimplemented** | Short power press turns panel off + locks PC (`Win+L`); no deep `S0ix`, no Camera ISP, no Venus HW decode/encode |
 
