@@ -23,8 +23,8 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 
 | Package | Size | Purpose | SHA-256 |
 |---|---|---|---|
-| **`ARS-PROJECT-WOA-XUN-V1.zip`** | **8.37 GiB** (`8.99 GB`) | **Complete All-in-One Installer** — includes `ARS-PROJECT-WOA-XUN-V1.exe` (6-Step Studio), LineageOS 24 Slot-B base, `PBRP 4.0 ARS v4 PERFECT`, `Mu-xun-v4.img`, `BOOTAA64.EFI`, signed drivers (`XunTouch` BOE/Huaxing), Mesa UMD, and sterilized Windows 11 ARM64 `install.esd` | `cf363cd8032bfb8c12f80d8f0eead5abab5a74b62a2ceed326a2d615996e75c8` |
-| **`ARS-PROJECT-WOA-XUN-V1-HOTFIX-EXE-SCRIPTS.zip`** *(optional)* | **4.05 MB** | **Update Patch Only** for users who already downloaded an earlier full ZIP (or Custom ISO users wanting all 15 latest CI drivers + Mesa UMD) — extract & replace into your existing `ARS-PROJECT-WOA-XUN-V1/` folder | `fcc75b2738c2a33fcffc04c3d8435fbbc421be6d57b4eb5c2462463d6f21457a` |
+| **`ARS-PROJECT-WOA-XUN-V1.zip`** | **8.37 GiB** (`8.99 GB`) | **Complete All-in-One Installer** — includes `ARS-PROJECT-WOA-XUN-V1.exe` (6-Step Studio), LineageOS 24 Slot-B base, `PBRP 4.0 ARS v4 PERFECT`, `Mu-xun-v4.img`, `BOOTAA64.EFI`, all 15 latest signed CI drivers (incl. `XunBluetooth`, `XunUsb` OTG & BOE-aware `XunTouch`), latest Mesa UMD, and sterilized Windows 11 ARM64 `install.esd` | `1e7c6b213b595831346e452a66baff976eb51ce57d22b21b8d6ee4c9bf450c63` |
+| **`ARS-PROJECT-WOA-XUN-V1-HOTFIX-EXE-SCRIPTS.zip`** *(optional)* | **4.05 MB** | **Update Patch Only** for users who already downloaded an earlier full ZIP — extract & replace into your existing `ARS-PROJECT-WOA-XUN-V1/` folder | `6bc89cd624a6637790e6c20a55f1df481617f2fa80256103e5702ea9ab5803f4` |
 
 > **New users only need `ARS-PROJECT-WOA-XUN-V1.zip`.** Every latest fix (auto host-EFI cleanup, USB-only safety guard, BOE-aware `XunTouch.sys` sync, embedded WebView2 UI) is already built into it.
 
