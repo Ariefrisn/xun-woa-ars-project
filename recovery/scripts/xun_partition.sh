@@ -61,18 +61,22 @@ fi
 format_partitions_clean() {
   ud_n="$1"; esp_n="$2"; win_n="$3"
   [ -b "${BLK}p${esp_n}" ] && [ -b "${BLK}p${win_n}" ] || { echo "Partition nodes not ready yet" >&2; return 1; }
+  for pdev in "${BLK}p${esp_n}" "${BLK}p${win_n}" "${BLK}p${ud_n}"; do
+    for m in $(awk -v d="$pdev" '$1==d{print $2}' /proc/mounts 2>/dev/null); do
+      umount -f "$m" 2>/dev/null || umount -l "$m" 2>/dev/null || true
+    done
+  done
   mkfs.fat -F 32 -n ESP "${BLK}p${esp_n}"
   # Pre-seed a clean FAT32 VBR on 'win' so every Windows 10/11 PC auto-assigns a drive letter without nested MBR/GPT
   mkfs.fat -F 32 -n WIN11 "${BLK}p${win_n}"
-  # Properly wipe & reformat Android F2FS userdata + metadata encryption keys
-  if command -v twrp >/dev/null 2>&1; then
-    twrp format data >/dev/null 2>&1 || true
+  # Clear stale oversized F2FS superblock at UD_START before reformatting shrunken userdata
+  if [ -b "${BLK}p${ud_n}" ]; then
+    dd if=/dev/zero of="${BLK}p${ud_n}" bs=4096 count=512 2>/dev/null || true
   fi
+  # Fast non-blocking F2FS header reset for shrunken userdata (never blocks on PBRP GUI IPC).
+  # User performs Wipe -> Format Data -> yes in PBRP UI after Windows setup when booting Android.
   if command -v make_f2fs >/dev/null 2>&1; then
-    # Fallback verify/format F2FS cleanly if userdata was not mounted/formatted by twrp
-    if ! blkid "${BLK}p${ud_n}" 2>/dev/null | grep -qi 'f2fs'; then
-      make_f2fs -f -l userdata "${BLK}p${ud_n}" >/dev/null 2>&1 || true
-    fi
+    make_f2fs -f -l userdata "${BLK}p${ud_n}" >/dev/null 2>&1 || true
   fi
   sync
   return 0
@@ -103,13 +107,14 @@ fi
 
 format_userdata_clean() {
   ud_n="$1"
-  if command -v twrp >/dev/null 2>&1; then
-    twrp format data >/dev/null 2>&1 || true
+  if [ -b "${BLK}p${ud_n}" ]; then
+    for m in $(awk -v d="${BLK}p${ud_n}" '$1==d{print $2}' /proc/mounts 2>/dev/null); do
+      umount -f "$m" 2>/dev/null || umount -l "$m" 2>/dev/null || true
+    done
+    dd if=/dev/zero of="${BLK}p${ud_n}" bs=4096 count=512 2>/dev/null || true
   fi
   if command -v make_f2fs >/dev/null 2>&1; then
-    if ! blkid "${BLK}p${ud_n}" 2>/dev/null | grep -qi 'f2fs'; then
-      make_f2fs -f -l userdata "${BLK}p${ud_n}" >/dev/null 2>&1 || true
-    fi
+    make_f2fs -f -l userdata "${BLK}p${ud_n}" >/dev/null 2>&1 || true
   fi
   sync
 }
@@ -319,12 +324,20 @@ sgdisk \
 
 sgdisk --verify "$BLK" || true
 sync
-blockdev --rereadpt "$BLK" 2>/dev/null || true
+NEED_REBOOT=0
+REREAD_OK=1
+blockdev --rereadpt "$BLK" 2>/dev/null || REREAD_OK=0
 sleep 2
 
-NEED_REBOOT=0
-if [ ! -b "${BLK}p${ESP_NUM}" ] || [ ! -b "${BLK}p${WIN_NUM}" ]; then
+if [ "$REREAD_OK" -eq 0 ] || [ ! -b "${BLK}p${ESP_NUM}" ] || [ ! -b "${BLK}p${WIN_NUM}" ]; then
   NEED_REBOOT=1
+else
+  BLK_NAME="$(basename "$BLK")"
+  K_ESP_START="$(cat "/sys/class/block/${BLK_NAME}p${ESP_NUM}/start" 2>/dev/null || echo 0)"
+  K_WIN_START="$(cat "/sys/class/block/${BLK_NAME}p${WIN_NUM}/start" 2>/dev/null || echo 0)"
+  if [ "$K_ESP_START" != "$ESP_START" ] || [ "$K_WIN_START" != "$WIN_START" ]; then
+    NEED_REBOOT=1
+  fi
 fi
 
 if [ "$NEED_REBOOT" -eq 0 ]; then

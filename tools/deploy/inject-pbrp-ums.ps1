@@ -15,7 +15,7 @@ param(
     [string]$BundleDir,
 
     [string]$UmdDll,
-    [string]$FwDir = 'd:\Project\XUN\backup\xun_20261110_205416\vendor_firmware\vendor_firmware',
+    [string]$FwDir = '',
     [string]$EspDrive,
     [switch]$CopyUnattend,
     [switch]$SkipDism
@@ -68,13 +68,13 @@ Set-Content -Path "$targetXun\umd.enable" -Value '1' -Encoding ascii
 Remove-Item "$targetXun\installed.flag" -ErrorAction SilentlyContinue
 
 Write-Host "[3/6] Staging GPU + Touch firmware from '$FwDir' ..."
-if (Test-Path $FwDir) {
+if (-not [string]::IsNullOrWhiteSpace($FwDir) -and (Test-Path $FwDir)) {
     foreach ($pat in @('a610_zap.*', 'a630_sqe.fw')) {
         Get-ChildItem $FwDir -File -Filter $pat -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName $targetFwGpu -Force
         }
     }
-    foreach ($pat in @('focaltech_ts_fw*.bin', 'fs1815.fsm', 'sipa.bin')) {
+    foreach ($pat in @('focaltech_ts_fw*.bin', 'novatek_ts_fw*.bin', 'fs1815.fsm', 'sipa.bin')) {
         Get-ChildItem $FwDir -File -Filter $pat -ErrorAction SilentlyContinue | ForEach-Object {
             Copy-Item $_.FullName "$targetXun\fw\" -Force
         }
@@ -83,9 +83,18 @@ if (Test-Path $FwDir) {
     Write-Warning "Firmware directory '$FwDir' not found; copy a610_zap.* and a630_sqe.fw to $targetFwGpu manually."
 }
 
-Write-Host "[4/6] Staging auto-install script, GroupPolicy startup script, and SetupComplete ..."
+Write-Host "[4/6] Staging auto-install script, Toolkit helpers, GroupPolicy startup script, and SetupComplete ..."
 $deployDir = $PSScriptRoot
 Copy-Item (Join-Path $deployDir 'install.cmd') "$targetXun\install.cmd" -Force
+foreach ($helper in @(
+    'ARS-XUN-Toolkit.cmd', 'ARS-XUN-Toolkit.ps1',
+    'Check-Driver-Conflicts.cmd', 'Check-Driver-Conflicts.ps1',
+    'Check-Xun-Logs.cmd', 'Check-Xun-Logs.ps1',
+    'enable-ssh.cmd', 'enable-ssh.ps1'
+)) {
+    $hp = Join-Path $deployDir $helper
+    if (Test-Path $hp) { Copy-Item $hp "$targetXun\$helper" -Force }
+}
 New-Item -ItemType Directory -Force "$W\Windows\Setup\Scripts" | Out-Null
 Copy-Item (Join-Path $deployDir 'SetupComplete.cmd') "$W\Windows\Setup\Scripts\SetupComplete.cmd" -Force
 $gpDst = "$W\Windows\System32\GroupPolicy"

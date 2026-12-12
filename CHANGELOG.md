@@ -4,7 +4,15 @@
 
 ## Changelog (Verified Changes & Fixes)
 
-### UEFI, Dual-Boot & Recovery (`Mu-Silicium`, `XunDualBoot`, `PBRP v3`)
+### `v1.0.2` (2026-12-12) — Studio Installer Hardening, BOE Bundled Sync & SourceForge Release
+- **Host-PC Disk 0 EFI Protection & Auto-Cleanup:** Blocked all non-USB volumes (`BusType -ne 'USB'`) across GUI Studio, PowerShell CLI, `Fix-ESP-Boot.cmd`, and `Continue-After-DISM-v2.cmd` so the installer can never mount or touch a host PC's internal Disk 0 EFI partition (`S:\EFI\Microsoft\Boot\BCD` lock fix). Added automatic startup cleanup (`mountvol <L>: /D` for any leaked internal GPT EFI drive letter).
+- **Naked FAT32 Superfloppy & RAW Volume UMS Detection:** Added direct assigned `Removable` volume detection and `$p.Size`/`$d.Size` fallback for freshly partitioned RAW volumes.
+- **Bundled `install.esd` BOE-Aware `XunTouch.sys` Sync:** Step 7 now updates `XunTouch.sys` (BOE/Huaxing-aware CI build), `install.cmd`, and Toolkit helpers inside both bundled `install.esd` and custom ISO deployments, plus DISM `/Add-Driver` injection.
+- **MBR / BitLocker Host BCD Resilience:** Upgraded `bcd.rs` and `ARS-XUN-Installer.ps1` to write exact 88-byte GPT Device Elements directly via `reg.exe add /t REG_BINARY` whenever host/UMS produces non-88-byte or identical elements, with automatic `partition={w_drv}` fallback.
+- **Zero-Data-Loss Recovery Loops & Native Embedded Build:** Wrapped Step 8 ESP copy and Step 9 Fastboot Slot-A switch in interactive retry modals so transient USB hiccups never discard a finished DISM deploy; replaced blocking `adb wait-for-recovery` with bounded polling + Fastboot-bounce auto-recovery; built natively with `npx tauri build --no-bundle` (embedded frontend, zero `localhost` connection errors).
+- **Official SourceForge Release Mirror:** Published compressed `ARS-PROJECT-WOA-XUN-V1.zip` (`8.37 GiB` / `8.99 GB`, 7-Zip Deflate + CRC-32 verified) and `ARS-PROJECT-WOA-XUN-V1-HOTFIX-EXE-SCRIPTS.zip` (`1.56 MB`) at `https://sourceforge.net/projects/xun-ars-project/files/WOA/`.
+
+### UEFI, Dual-Boot & Recovery (`Mu-Silicium`, `XunDualBoot`, `PBRP v4 PERFECT`)
 - **`XunDualBoot` Silver Frost 2x2 UI (`73a244e`):** Redesigned UEFI boot picker into a crisp 2x2 portrait card UI with 4 safe options: **Windows 11**, **Android (Slot B)**, **USB Storage (UMS)**, and **Power Off**; uses `S9WoA Sans` / Selawik font metrics (`XunFont8x19.h`).
 - **`XunDualBoot` Boot-Loop & Slot Integrity Fixes (`21ed2b3`, `e7324be`, `b745ee6`, `09e8bdf`):**
   - Removed risky live GPT writes on `ACTION_WINDOWS` that caused fastboot boot loops; auto-heals `boot_a` `successful` bit via `SwitchGptActiveSlot` only when missing.
