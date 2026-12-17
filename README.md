@@ -8,7 +8,7 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 [![Build Drivers](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/build.yml/badge.svg)](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/build.yml)
 [![Build Mesa UMD](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/mesa.yml/badge.svg)](https://github.com/Ariefrisn/xun-woa-ars-project/actions/workflows/mesa.yml)
 
-[Download All-in-One (SourceForge)](https://sourceforge.net/projects/xun-ars-project/files/WOA/) • [GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases) • [Install Guide](#all-in-one-dual-boot-installation-guide) • [Compatibility](#hardware--driver-compatibility) • [FAQ & Troubleshooting](#faq--troubleshooting-common-installation-errors) • [Changelog](CHANGELOG.md)
+[Download (SourceForge)](https://sourceforge.net/projects/xun-ars-project/files/WOA/) • [Mirror (Google Drive)](https://drive.google.com/drive/folders/1m13WbjLy6Z-Ka5Q9-sRcMu7M5gwhhDEi?usp=sharing) • [GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases) • [Install Guide](#all-in-one-dual-boot-installation-guide) • [Compatibility](#hardware--driver-compatibility) • [FAQ & Troubleshooting](#faq--troubleshooting-common-installation-errors) • [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -18,8 +18,9 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 
 ### 1. All-in-One Windows 11 Dual-Boot GUI Studio (Recommended)
 
-> **Official SourceForge Download Mirror:**  
-> **[https://sourceforge.net/projects/xun-ars-project/files/WOA/](https://sourceforge.net/projects/xun-ars-project/files/WOA/)**
+> **Official Download Mirrors:**  
+> - **SourceForge (Primary):** [https://sourceforge.net/projects/xun-ars-project/files/WOA/](https://sourceforge.net/projects/xun-ars-project/files/WOA/)  
+> - **Google Drive (Alternative Mirror):** [https://drive.google.com/drive/folders/1m13WbjLy6Z-Ka5Q9-sRcMu7M5gwhhDEi?usp=sharing](https://drive.google.com/drive/folders/1m13WbjLy6Z-Ka5Q9-sRcMu7M5gwhhDEi?usp=sharing)
 
 | Package | Size | Purpose | SHA-256 |
 |---|---|---|---|
