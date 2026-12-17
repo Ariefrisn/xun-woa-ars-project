@@ -23,10 +23,11 @@ Qualcomm Snapdragon 680 (`SM6225` / *khaje*, Wi-Fi only `apq`, eMMC `4 / 6 / 8 G
 
 | Package | Size | Purpose | SHA-256 |
 |---|---|---|---|
-| **`ARS-PROJECT-WOA-XUN-V1.zip`** | **8.37 GiB** (`8.99 GB`) | **Complete All-in-One Installer** — includes `ARS-PROJECT-WOA-XUN-V1.exe` (6-Step Studio), LineageOS 24 Slot-B base, `PBRP 4.0 ARS v4 PERFECT`, `Mu-xun-v4.img`, `BOOTAA64.EFI`, all 15 latest signed CI drivers (incl. `XunBluetooth`, `XunUsb` OTG & BOE-aware `XunTouch`), latest Mesa UMD, and sterilized Windows 11 ARM64 `install.esd` | `1e7c6b213b595831346e452a66baff976eb51ce57d22b21b8d6ee4c9bf450c63` |
-| **`ARS-PROJECT-WOA-XUN-V1-HOTFIX-EXE-SCRIPTS.zip`** *(optional)* | **4.05 MB** | **Update Patch Only** for users who already downloaded an earlier full ZIP — extract & replace into your existing `ARS-PROJECT-WOA-XUN-V1/` folder | `6bc89cd624a6637790e6c20a55f1df481617f2fa80256103e5702ea9ab5803f4` |
+| **`ARS-PROJECT-WOA-XUN-V1.7z.001`** *(Part 1 of 2)* | **4.30 GiB** (`4.61 GB`) | **Complete All-in-One Installer — Part 1** *(safely under SourceForge's 5 GB limit; download both `.001` & `.002` into the same folder, then right-click `.7z.001` → **Extract Here** with 7-Zip or WinRAR)* | `01e7ac07a9116d5e3ac249bbef81e36c46780c71155c609d65546d6ec833a067` |
+| **`ARS-PROJECT-WOA-XUN-V1.7z.002`** *(Part 2 of 2)* | **3.87 GiB** (`4.15 GB`) | **Complete All-in-One Installer — Part 2** *(contains remaining files; non-solid LZMA2, 199 independent CRC-verified blocks — verified by full physical extraction)* | `930889bbe5889c3553031ed5c3ce4dc32b05cb8867ae7f78e333754512dbb9fb` |
+| **`ARS-PROJECT-WOA-XUN-V1-HOTFIX-EXE-SCRIPTS.zip`** *(optional)* | **4.05 MB** | **Update Patch Only** for users who already extracted an earlier build — extract & replace into your existing `ARS-PROJECT-WOA-XUN-V1/` folder | `6bc89cd624a6637790e6c20a55f1df481617f2fa80256103e5702ea9ab5803f4` |
 
-> **New users only need `ARS-PROJECT-WOA-XUN-V1.zip`.** Every latest fix (auto host-EFI cleanup, USB-only safety guard, BOE-aware `XunTouch.sys` sync, embedded WebView2 UI) is already built into it.
+> **How to Extract (Zero-Corruption Rule):** Download **both** `ARS-PROJECT-WOA-XUN-V1.7z.001` and `ARS-PROJECT-WOA-XUN-V1.7z.002` into the **same folder** (NTFS drive with 25 GB+ free), verify SHA-256 if download was interrupted, then right-click **`ARS-PROJECT-WOA-XUN-V1.7z.001`** → **7-Zip / WinRAR → Extract Here**. *(Do NOT use Windows Explorer's built-in "Extract All" on multi-part archives.)*
 
 ### 2. Standalone Firmware, Recovery & Driver Builds (GitHub)
 - **UEFI + Recovery + Boot Picker Binaries:** Available on **[GitHub Releases](https://github.com/Ariefrisn/xun-woa-ars-project/releases)**:
